@@ -81,8 +81,9 @@ def build(tmp, args):
     run(RUNTIME + [tmp / 'Metadata.exe', PLUGIN, 'refs', '.'], tmp)
     print('Plugin SHA-256:', digest((tmp / PLUGIN).read_bytes()), flush=True)
     test_cc = cc + ['-r:' + PLUGIN, '-out:BridgeTests.exe']
-    tests = [ROOT / 'tests' / f for f in ('Fixtures.cs', 'LiveTests.cs', 'NextTests.cs', 'InputTests.cs', 'LegacyTests.cs', 'BackupTests.cs', 'Tests.cs')]
+    tests = [ROOT / 'tests' / f for f in ('Fixtures.cs', 'LiveTests.cs', 'NextTests.cs', 'InputTests.cs', 'LegacyTests.cs', 'BackupTests.cs', 'Updates.cs', 'Tests.cs')]
     run(test_cc + tests, tmp)
+    shutil.copyfile(ROOT / 'version.txt', tmp / 'version.txt')
     for image in (ROOT / 'tests/images').glob('*.png'):
         shutil.copyfile(image, tmp / image.name)
     launcher = [] if WINDOWS else ['xvfb-run', '-a', '-s', '-screen 0 1280x900x24 -nolisten tcp']
@@ -96,7 +97,7 @@ def build(tmp, args):
         run(launcher + RUNTIME + [tmp / 'BridgeTests.exe'], tmp, env=dict(os.environ, OTP_TEST_XVFB='yes'))
     OUT.mkdir(exist_ok=True)
     (OUT / 'BridgeTests.exe').write_bytes(portable)
-    for name in [PLUGIN, 'KeePass.exe'] + dlls:
+    for name in [PLUGIN, 'KeePass.exe', 'version.txt'] + dlls:
         shutil.copyfile(tmp / name, OUT / name)
 
 

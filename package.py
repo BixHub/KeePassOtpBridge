@@ -5,7 +5,7 @@ import subprocess
 import zipfile
 from build import OUT, ROOT, PLUGIN, digest
 
-NAME = 'Bix-KeePassOTP-2.1.1'
+NAME = 'Bix-KeePassOTP-2.1.2'
 LIBRARIES = {'zxing.dll': '52f00a43f9574a411009899a6236f3efb5b597fbae0f3163dfec9cbb0c1f4d38', 'AForge.dll': '966a474060a8aca70c73ba09d0b6fe2353035961c7107b9003ef879c010ff8da', 'AForge.Video.dll': 'bafa6ed04ca2782270074127a0498dde022c2a9f4096c6bb2b8e3c08bb3d404d', 'AForge.Video.DirectShow.dll': '666d44798d94eafa1ed21af79e9bc0293ffd96f863ab5d87f78bcee9ef9ffd6b'}
 
 

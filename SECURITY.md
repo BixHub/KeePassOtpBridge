@@ -2,6 +2,12 @@
 
 This unsigned plugin runs with the privileges of KeePass. Only install a build you trust. Checksums check bytes, not authorship. The build downloads pinned dependencies; the plugin itself has no network client or telemetry. KeePass, the OS, other plugins, cloud clients and camera drivers remain outside its control.
 
+## Optional plugin version check (2.1.2+)
+
+By default the plugin provides no update URL. Explicit consent under **Settings → Plugin update checks (GitHub)** sets `OtpBridge.AllowGitHubUpdateChecks` in KeePass custom configuration. Anyone sharing or copying that configuration can inherit this preference. The plugin supplies only `https://raw.githubusercontent.com/BixHub/Bix-KeePassOTP/main/version.txt`. KeePass, not the plugin, may fetch it during manual or automatic checks. This discloses interest in this plugin, source IP, timing and normal request metadata to the host and potentially network intermediaries. No account, OTP, database identifier or local plugin version is appended. **Off** applies to future checks; it does not cancel requests already collected by KeePass, erase logs or disable checks for KeePass or other plugins.
+
+The HTTPS file is unsigned. A stale cache or compromised publisher could suppress or misreport an update. Treat the result as advisory, not proof of authenticity or an installation instruction. The plugin never downloads or installs a replacement.
+
 ## What the importer changes
 
 * QR contents are credentials. Keep them out of chats, public tickets, logs, synced folders and screenshots. Camera frames are processed in memory. Image files you selected still exist after import. File pickers, thumbnails, memory dumps and OS caches may retain information; managed memory cannot guarantee immediate erasure.

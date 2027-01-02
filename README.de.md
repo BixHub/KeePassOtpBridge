@@ -2,9 +2,11 @@
 
 **Übernimm TOTP-Konten aus Google Authenticator in bestehende KeePass-Einträge.** Scanne einen mehrseitigen Export, prüfe die Vorschläge und wähle für jedes Konto das Ziel aus. Nach dem Speichern kann KeePass mit `{TIMEOTP}` auch ohne das Plugin Codes erzeugen.
 
-[English](README.md) · [Windows-Download · v2.1.1](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.1) · [Sicherheit und Wiederherstellung](SECURITY.md) · [Build](BUILD.md) · [Änderungen](CHANGELOG.md)
+[English](README.md) · [Windows-Download · v2.1.2](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.2) · [Sicherheit und Wiederherstellung](SECURITY.md) · [Build](BUILD.md) · [Änderungen](CHANGELOG.md)
 
-**Neu in 2.1.1:** KeePassOtpBridge heißt jetzt **Bix KeePassOTP**. Menüname und Dokumentation sind neu. Der Ordner `OtpBridge`, die Einstellungen und die Sicherungspfade bleiben gleich. Das Projekt ist unabhängig von [KeePassOTP von Rookiestyle](https://github.com/Rookiestyle/KeePassOTP).
+**Neu in 2.1.2:** Du kannst die [Updateprüfung in KeePass](#optionale-updateprüfung-ab-212) einschalten. Das Plugin installierst du weiterhin manuell.
+
+KeePassOtpBridge heißt jetzt **Bix KeePassOTP**. Menüname und Dokumentation sind neu. Der Ordner `OtpBridge`, die Einstellungen und die Sicherungspfade bleiben gleich. Das Projekt ist unabhängig von [KeePassOTP von Rookiestyle](https://github.com/Rookiestyle/KeePassOTP).
 
 ![Fünf fiktive Konten mit zwei ausgewählten Zuordnungen](docs/images/mapping-de.png)
 
@@ -28,13 +30,21 @@
 
 ## Installation unter Windows
 
-[Windows-ZIP und Prüfsummen herunterladen](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.1)
+[Windows-ZIP und Prüfsummen herunterladen](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.2)
 
 Ziel: **KeePass 2.61 und .NET Framework 4.8**. Die Oberfläche folgt der Windows-Anzeigesprache (Deutsch, sonst Englisch). Kein Plugin für KeePassXC oder Android. Die DLLs sind nicht signiert und laufen mit den Rechten von KeePass. Erst in einer separaten Testinstallation mit künstlichen Einträgen ausprobieren. Eine unabhängige Sicherung und Wiederherstellungscodes getrennt aufbewahren.
 
-1. Vergleiche in PowerShell `Get-FileHash .\Bix-KeePassOTP-2.1.1-Windows.zip` mit `SHA256SUMS.txt`. Eine Prüfsumme belegt nicht die Herkunft. Entpacke die ZIP außerhalb von KeePass.
+1. Vergleiche in PowerShell `Get-FileHash .\Bix-KeePassOTP-2.1.2-Windows.zip` mit `SHA256SUMS.txt`. Eine Prüfsumme belegt nicht die Herkunft. Entpacke die ZIP außerhalb von KeePass.
 2. Öffne über **Extras → Plugins** den Plugin-Ordner. Speichere und schließe KeePass. Verschiebe beim Update den bisherigen OtpBridge-Ordner aus dem Plugin-Verzeichnis heraus.
 3. Kopiere den Ordner **OtpBridge** mit allen fünf DLLs in den Plugin-Ordner. Starte KeePass und prüfe unter **Extras → Plugins**, ob das Plugin geladen ist. Zum Entfernen bei geschlossenem KeePass nur diesen Ordner herausnehmen.
+
+## Optionale Updateprüfung (ab 2.1.2)
+
+**Standardmäßig aus.** Version 2.1.1 zeigt bereits **Bix KeePassOTP** und die installierte Version, prüft aber nicht auf Updates. Das erste Update erfolgt daher manuell. Ab 2.1.2 wählst du **Extras → Bix KeePassOTP → Einstellungen → Plugin-Updateprüfung (GitHub) → Abruf durch KeePass erlauben**. Mit **Aus** nimmst du das Plugin aus künftigen Prüfungen heraus. Die Einstellung gilt für die KeePass-Konfiguration, nicht nur für eine Datenbank.
+
+KeePass kann dann bei manuellen und aktivierten automatischen Prüfungen die öffentliche `version.txt` von `raw.githubusercontent.com` abrufen. GitHub kann die Quell-IP, den Zeitpunkt und das angefragte Plugin erkennen. Die feste URL enthält weder die installierte Version noch Tresordaten. Import und Codeerzeugung bleiben lokal. Es wird nichts automatisch installiert.
+
+Die manuelle Updateprüfung findest du im KeePass-Menü **Hilfe**. Ohne Freigabe oder passenden Eintrag ist `Unbekannt` / `?` normal. Ein fehlgeschlagener Abruf bedeutet nicht „aktuell“. Die Versionsdatei ist nicht signiert. Prüfe Veröffentlichungen unabhängig davon.
 
 ## Import und Prüfung
 

@@ -2,9 +2,11 @@
 
 **Import Google Authenticator accounts into the KeePass entries you already have.** Scan a multi-page export, review suggested matches and choose which entries should receive a TOTP key. After saving, KeePass can generate codes with `{TIMEOTP}` even if you uninstall the plugin.
 
-[Windows download · v2.1.1](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.1) · [Deutsch](README.de.md) · [Security & recovery](SECURITY.md) · [Build](BUILD.md) · [Changelog](CHANGELOG.md)
+[Windows download · v2.1.2](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.2) · [Deutsch](README.de.md) · [Security & recovery](SECURITY.md) · [Build](BUILD.md) · [Changelog](CHANGELOG.md)
 
-**New in 2.1.1:** KeePassOtpBridge is now **Bix KeePassOTP**. The menu name and documentation have changed. The `OtpBridge` folder, settings and backup locations stay the same. This project is independent of [KeePassOTP by Rookiestyle](https://github.com/Rookiestyle/KeePassOTP).
+**New in 2.1.2:** You can opt in to [native update checks](#optional-update-checks-starting-in-212). The plugin is still installed manually.
+
+KeePassOtpBridge is now **Bix KeePassOTP**. The menu name and documentation have changed. The `OtpBridge` folder, settings and backup locations stay the same. This project is independent of [KeePassOTP by Rookiestyle](https://github.com/Rookiestyle/KeePassOTP).
 
 ![Five fictional accounts, two selected matches and one account without a unique destination](docs/images/mapping-en.png)
 
@@ -28,13 +30,21 @@
 
 ## Install on Windows
 
-[Download the Windows ZIP and checksums](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.1)
+[Download the Windows ZIP and checksums](https://github.com/BixHub/Bix-KeePassOTP/releases/tag/v2.1.2)
 
 Target: KeePass **2.61**, .NET Framework **4.8**. Independent third-party plugin, not KeePassXC or an Android app. The interface uses English unless the Windows display language is German. The unsigned DLLs have full access to your unlocked vault. Use a disposable test installation and synthetic accounts first. Keep an independent backup and separate recovery codes.
 
-1. Compare `Get-FileHash .\Bix-KeePassOTP-2.1.1-Windows.zip` in PowerShell with `SHA256SUMS.txt`. Checksums do not prove authorship. Extract outside KeePass.
+1. Compare `Get-FileHash .\Bix-KeePassOTP-2.1.2-Windows.zip` in PowerShell with `SHA256SUMS.txt`. Checksums do not prove authorship. Extract outside KeePass.
 2. In KeePass open **Tools → Plugins → Open Folder**. Save and close KeePass. If upgrading, move your old OtpBridge folder outside the plugins directory first.
 3. Copy the entire **OtpBridge** folder (all five DLLs) into that plugins directory. Start KeePass and check **Tools → Plugins**. To uninstall, close KeePass and remove that folder.
+
+## Optional update checks (starting in 2.1.2)
+
+**Off by default.** Version 2.1.1 already shows **Bix KeePassOTP** and the installed version, but cannot check for updates. Upgrade manually. In 2.1.2 choose **Tools → Bix KeePassOTP → Settings → Plugin update checks (GitHub) → Allow KeePass to check**. Choose **Off** to stop including the plugin in future checks. This preference belongs to the KeePass configuration, not to one database.
+
+KeePass can then fetch the public `version.txt` from `raw.githubusercontent.com` during manual and enabled automatic update checks. GitHub can see the source IP, request time and which plugin is being checked. The fixed URL contains no installed version or vault data. Import and code generation remain local. Nothing is installed automatically.
+
+Use KeePass’s **Help → Check for Updates** to compare versions. With checks off or no matching metadata, `Unknown` / `?` is expected. A failed download is not evidence that you are up to date. The version file is unsigned; verify releases independently.
 
 ## Import and verify
 

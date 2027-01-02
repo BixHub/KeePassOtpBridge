@@ -20,6 +20,13 @@ public sealed class OtpBridgeExt : Plugin
     Timer timer;
     const string MaskKey = "OtpBridge.MaskCodes";
     internal const string SmartKey = "OtpBridge.SmartCopy";
+    const string UpdateKey = "OtpBridge.AllowGitHubUpdateChecks";
+    // KeePass may query this on a worker thread. Never access the UI or config there.
+    volatile bool allowUpdates;
+    public override string UpdateUrl
+    {
+        get { return allowUpdates ? "https://raw.githubusercontent.com/BixHub/Bix-KeePassOTP/main/version.txt" : null; }
+    }
     internal bool smartCopy;
     bool masked, cleared;
     long last = -1;
@@ -38,6 +45,7 @@ public sealed class OtpBridgeExt : Plugin
             timer = new Timer { Interval = 200 };
             timer.Tick += Tick;
             timer.Start();
+            allowUpdates = h.CustomConfig.GetBool(UpdateKey, false);
             return true;
         }
         catch (Exception)
@@ -75,6 +83,7 @@ public sealed class OtpBridgeExt : Plugin
     }
     public override void Terminate()
     {
+        allowUpdates = false;
         if (timer != null)
         {
             timer.Stop();
@@ -255,6 +264,7 @@ public sealed class OtpBridgeExt : Plugin
                 smart.Checked = smartCopy = !smartCopy;
             };
             settings.DropDownItems.Add(smart);
+            settings.DropDownItems.Add(UpdateSettings());
             menu.DropDownItems.Add(settings);
             return menu;
         }
@@ -290,6 +300,34 @@ public sealed class OtpBridgeExt : Plugin
             import.Available = !available;
             import.Enabled = target != null;
         };
+        return menu;
+    }
+    ToolStripMenuItem UpdateSettings()
+    {
+        var menu = new ToolStripMenuItem(I18n.T("Plugin-Updateprüfung (GitHub)", "Plugin update checks (GitHub)"))
+            { Name = "pluginUpdates" };
+        var off = new ToolStripMenuItem(I18n.T("Aus", "Off")) { Name = "updatesOff" };
+        var allow = new ToolStripMenuItem(I18n.T("Abruf durch KeePass erlauben", "Allow KeePass to check"))
+            { Name = "updatesAllow" };
+        var notice = new ToolStripMenuItem(I18n.T("Auch bei automatischer Prüfung sieht GitHub deine IP-Adresse.",
+                                                  "GitHub sees your IP address even on automatic checks."))
+            { Enabled = false };
+        menu.DropDownItems.AddRange(new ToolStripItem[] { off, allow, new ToolStripSeparator(), notice });
+        Action refresh = delegate {
+            off.Checked = !allowUpdates;
+            allow.Checked = allowUpdates;
+        };
+        refresh();
+        menu.DropDownOpening += delegate { refresh(); };
+        Action<bool> set = enabled => {
+            if (host == null)
+                return;
+            host.CustomConfig.SetBool(UpdateKey, enabled);
+            allowUpdates = enabled;
+            refresh();
+        };
+        off.Click += delegate { set(false); };
+        allow.Click += delegate { set(true); };
         return menu;
     }
     PwEntry CurrentTarget()

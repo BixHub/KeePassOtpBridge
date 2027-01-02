@@ -1,3 +1,8 @@
+# Bix KeePassOTP 2.1.2
+
+- Let KeePass include this plugin in its native update check after explicit opt-in under Settings. Off by default. When enabled, KeePass can request public version metadata from GitHub, including during automatic checks. No automatic installation.
+- Added offline tests of the KeePass 2.61 plugin loader, version comparison and update dialog with synthetic responses.
+
 # Bix KeePassOTP 2.1.1
 
 - Renamed KeePassOtpBridge to Bix KeePassOTP in the plugin list, menus and dialogs. The DLL name, install folder, preferences and backup locations stay the same.

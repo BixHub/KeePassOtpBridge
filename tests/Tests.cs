@@ -433,6 +433,7 @@ partial class Tests
     {
         var locale = System.Threading.Thread.CurrentThread;
         locale.CurrentUICulture = new System.Globalization.CultureInfo("de-DE");
+        if(args.Length==1 && args[0]=="updates") {Loader();UpdateTests();return;}
         if(args.Length==1 && args[0]=="loader") {Loader();return;}
         if(args.Length==1 && args[0]=="live") {LiveTests();Loader();return;}
         if(args.Length==1 && args[0]=="next") {NextTests();return;}
@@ -448,7 +449,7 @@ partial class Tests
               bridge.GetMenuItem(PluginMenuType.Entry).Text == "Bix KeePassOTP", "Bix KeePassOTP menu identity");
         Check(((System.Reflection.AssemblyTitleAttribute)Attribute.GetCustomAttribute(typeof(OtpBridgeExt).Assembly,
               typeof(System.Reflection.AssemblyTitleAttribute))).Title == "Bix KeePassOTP", "plugin title matches menus");
-        Check(typeof(OtpBridgeExt).Assembly.GetName().Version == new Version(2,1,1,0), "plugin release version");
+        Check(typeof(OtpBridgeExt).Assembly.GetName().Version == new Version(2,1,2,0), "plugin release version");
         Check(Vault.Allowed(@"F:\", DriveType.Removable, true), "ready removable drive accepted without label or format");
         Check(Vault.Allowed(@"z:\", DriveType.Removable, true), "lowercase removable drive letter accepted");
         Check(Vault.Allowed(@"C:\", DriveType.Fixed, true), "existing fixed drive support");
@@ -752,6 +753,7 @@ partial class Tests
         CheckSelection();
         LiveTests();
         Loader();
+        UpdateTests();
         // No real records are used by this runner.
         Console.WriteLine("Passed: " + passed);
     }
